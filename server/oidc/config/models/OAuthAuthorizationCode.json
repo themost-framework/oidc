@@ -1,0 +1,161 @@
+{
+    "$schema": "https://themost-framework.github.io/themost/models/2018/2/schema.json",
+    "@id": "https://themost.io/schemas/OAuthAuthorizationCode",
+    "name": "OAuthAuthorizationCode",
+    "title": "OAuthAuthorizationCodes",
+    "description": "A short-lived, single-use authorization code issued by the authorization endpoint (RFC 6749 4.1.2). Only the SHA-256 hash of the code is stored.",
+    "hidden": true,
+    "version": "1.1",
+    "classPath": "./models/OAuthAuthorizationCode#OAuthAuthorizationCode",
+    "fields": [
+        {
+            "@id": "https://themost.io/schemas/id",
+            "name": "id",
+            "title": "ID",
+            "description": "The identifier of the item, a random GUID.",
+            "type": "Guid",
+            "primary": true,
+            "nullable": false,
+            "value": {
+                "$uuid": 1
+            }
+        },
+        {
+            "@id": "https://themost.io/schemas/code",
+            "name": "code",
+            "title": "code",
+            "description": "The SHA-256 hash (base64url) of the authorization code.",
+            "type": "Text",
+            "nullable": false,
+            "size": 64,
+            "indexed": true
+        },
+        {
+            "@id": "https://themost.io/schemas/grantId",
+            "name": "grantId",
+            "title": "grantId",
+            "description": "The identifier of the authorization grant. Tokens issued for this code share the same grant identifier.",
+            "type": "Text",
+            "nullable": false,
+            "size": 64,
+            "indexed": true
+        },
+        {
+            "@id": "https://themost.io/schemas/client",
+            "name": "client",
+            "title": "client",
+            "description": "The client to which the code was issued.",
+            "type": "OAuthClient",
+            "nullable": false,
+            "indexed": true
+        },
+        {
+            "@id": "https://themost.io/schemas/user",
+            "name": "user",
+            "title": "user",
+            "description": "The end-user who authorized the client.",
+            "type": "User",
+            "nullable": false,
+            "indexed": true
+        },
+        {
+            "@id": "https://themost.io/schemas/redirectUri",
+            "name": "redirectUri",
+            "title": "redirectUri",
+            "description": "The redirect_uri sent with the authorization request.",
+            "type": "Text",
+            "nullable": false,
+            "size": 2048
+        },
+        {
+            "@id": "https://themost.io/schemas/scope",
+            "name": "scope",
+            "title": "scope",
+            "description": "The granted scope.",
+            "type": "Text",
+            "nullable": false,
+            "size": 1024
+        },
+        {
+            "@id": "https://themost.io/schemas/nonce",
+            "name": "nonce",
+            "title": "nonce",
+            "description": "The nonce sent with the authorization request.",
+            "type": "Text",
+            "size": 512
+        },
+        {
+            "@id": "https://themost.io/schemas/codeChallenge",
+            "name": "codeChallenge",
+            "title": "codeChallenge",
+            "description": "The PKCE code challenge (RFC 7636).",
+            "type": "Text",
+            "size": 128
+        },
+        {
+            "@id": "https://themost.io/schemas/codeChallengeMethod",
+            "name": "codeChallengeMethod",
+            "title": "codeChallengeMethod",
+            "description": "The PKCE code challenge method (S256).",
+            "type": "Text",
+            "size": 16
+        },
+        {
+            "@id": "https://themost.io/schemas/authTime",
+            "name": "authTime",
+            "title": "authTime",
+            "description": "The time when the end-user authentication occurred (auth_time).",
+            "type": "DateTime",
+            "nullable": false
+        },
+        {
+            "@id": "https://themost.io/schemas/expiresAt",
+            "name": "expiresAt",
+            "title": "expiresAt",
+            "description": "The expiration time of the code.",
+            "type": "DateTime",
+            "nullable": false
+        },
+        {
+            "@id": "https://themost.io/schemas/used",
+            "name": "used",
+            "title": "used",
+            "description": "Indicates whether the code has been exchanged. Codes are single-use.",
+            "type": "Boolean",
+            "nullable": false,
+            "value": {
+                "$value": false
+            }
+        },
+        {
+            "@id": "https://themost.io/schemas/dateCreated",
+            "name": "dateCreated",
+            "title": "Date created",
+            "description": "The date on which this item was created.",
+            "type": "DateTime",
+            "readonly": true,
+            "value": {
+                "$date": 1
+            }
+        }
+    ],
+    "constraints": [
+        {
+            "type": "unique",
+            "fields": [
+                "code"
+            ]
+        }
+    ],
+    "privileges": [
+        {
+            "mask": 15,
+            "type": "global"
+        },
+        {
+            "mask": 15,
+            "type": "global",
+            "account": "Administrators"
+        }
+    ]
+}

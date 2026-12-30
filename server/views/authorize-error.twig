@@ -1,0 +1,15 @@
+{% extends "master.twig" %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-8">
+            <h1 class="h4 fw-normal">The authorization request cannot be processed</h1>
+            <div class="alert alert-danger mt-3" role="alert">
+                <strong>{{ error }}</strong>: {{ description }}
+            </div>
+            <p class="text-muted">The application which sent you here is not registered correctly. Please contact its administrator.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

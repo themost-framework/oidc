@@ -1,0 +1,30 @@
+{% extends "master.twig" %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-6 col-lg-5">
+            <h1 class="h4 mb-3 fw-normal">Authorize {{ client.name }}</h1>
+            <p>Signed in as <strong>{{ user.name }}</strong>.</p>
+            <p><strong>{{ client.name }}</strong> ({{ client.clientId }}) would like to:</p>
+            <ul class="list-group mb-3">
+                {% for scope in scopes %}
+                    <li class="list-group-item">{{ scope.description }} <small class="text-muted">({{ scope.name }})</small></li>
+                {% endfor %}
+            </ul>
+            <form method="post" action="{{ action }}">
+                {% for field in params %}
+                    <input type="hidden" name="{{ field.name }}" value="{{ field.value }}">
+                {% endfor %}
+                <input type="hidden" name="_csrf" value="{{ csrfToken }}">
+                <input type="hidden" name="action" value="consent">
+                <input type="hidden" name="user" value="{{ user.subject }}">
+                <div class="d-flex gap-2">
+                    <button type="submit" name="decision" value="allow" class="btn btn-primary">Allow</button>
+                    <button type="submit" name="decision" value="deny" class="btn btn-outline-secondary">Deny</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

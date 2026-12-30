@@ -1,0 +1,65 @@
+{
+    "settings": {
+        "crypto": {
+            "algorithm": "sha256",
+            "key": "f19013829d8cfd79b589d5b5d058931314355a09a5b2a18d8ab3cd5e4f17b8f01eaa9f4ae5d1fd415006f905189bf686"
+        },
+        "auth": {
+            "name": ".MAUTH",
+            "timeout": 480,
+            "slidingExpiration": false,
+            "unattendedExecutionAccount": "PBCzH0DqziztzY4P"
+        },
+        "schema": {
+            "loaders": [
+                {
+                    "loaderType": "./oidc/OAuthSchemaLoader#OAuthSchemaLoader"
+                }
+            ]
+        },
+        "i18n": {
+            "locales": [
+                "en"
+            ],
+            "defaultLocale": "en"
+        },
+        "oidc": {
+            "issuer": "http://localhost:3000/auth",
+            "keys": {
+                "path": "keys/signing-key.json",
+                "alg": "RS256",
+                "modulusLength": 2048
+            },
+            "authorizationCodeLifetime": 60,
+            "accessTokenLifetime": 3600,
+            "idTokenLifetime": 3600,
+            "refreshTokenLifetime": 2592000,
+            "sessionLifetime": 28800
+        }
+    },
+    "adapterTypes": [
+        {
+            "name": "SQLite Data Adapter",
+            "invariantName": "sqlite",
+            "type": "@themost/sqlite"
+        }
+    ],
+    "adapters": [
+        {
+            "name": "development",
+            "invariantName": "sqlite",
+            "default": true,
+            "options": {
+                "database": "db/local.db"
+            }
+        }
+    ],
+    "services": [
+        {
+            "serviceType": "./services/KeyStoreService#KeyStoreService"
+        },
+        {
+            "serviceType": "./services/TokenService#TokenService"
+        }
+    ]
+}

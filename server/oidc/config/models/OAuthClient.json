@@ -1,0 +1,225 @@
+{
+    "$schema": "https://themost-framework.github.io/themost/models/2018/2/schema.json",
+    "@id": "https://themost.io/schemas/OAuthClient",
+    "name": "OAuthClient",
+    "title": "OAuthClients",
+    "description": "An OAuth 2.0 / OpenID Connect client (relying party) registered with this authorization server.",
+    "implements": "Thing",
+    "version": "1.2",
+    "classPath": "./models/OAuthClient#OAuthClient",
+    "fields": [
+        {
+            "@id": "https://themost.io/schemas/clientId",
+            "name": "clientId",
+            "title": "clientId",
+            "description": "The client identifier (client_id).",
+            "type": "Text",
+            "nullable": false,
+            "size": 128,
+            "indexed": true
+        },
+        {
+            "@id": "https://themost.io/schemas/clientSecret",
+            "name": "clientSecret",
+            "title": "clientSecret",
+            "description": "The client secret, stored as a salted scrypt hash. Empty for public clients (token_endpoint_auth_method=none).",
+            "type": "Text",
+            "size": 255
+        },
+        {
+            "@id": "https://themost.io/schemas/redirectUris",
+            "name": "redirectUris",
+            "title": "redirectUris",
+            "description": "The registered redirection URIs (redirect_uris). Redirect URIs are compared with exact string matching. Required for clients which use the authorization_code grant.",
+            "type": "Json"
+        },
+        {
+            "@id": "https://themost.io/schemas/grantTypes",
+            "name": "grantTypes",
+            "title": "grantTypes",
+            "description": "The grant types the client may use (grant_types): authorization_code, refresh_token, client_credentials.",
+            "type": "Json"
+        },
+        {
+            "@id": "https://themost.io/schemas/responseTypes",
+            "name": "responseTypes",
+            "title": "responseTypes",
+            "description": "The response types the client may use (response_types): code.",
+            "type": "Json"
+        },
+        {
+            "@id": "https://themost.io/schemas/defaultScopes",
+            "name": "defaultScopes",
+            "title": "Default scopes",
+            "description": "The scopes granted to the client when a request does not include the scope parameter (RFC 6749 3.3). The client may also request them explicitly.",
+            "type": "OAuthScope",
+            "mapping": {
+                "associationAdapter": "OAuthClientDefaultScopes",
+                "parentModel": "OAuthScope",
+                "parentField": "id",
+                "childModel": "OAuthClient",
+                "childField": "id",
+                "associationType": "junction",
+                "cascade": "delete"
+            }
+        },
+        {
+            "@id": "https://themost.io/schemas/optionalScopes",
+            "name": "optionalScopes",
+            "title": "Optional scopes",
+            "description": "The scopes the client may request in addition to its default scopes.",
+            "type": "OAuthScope",
+            "mapping": {
+                "associationAdapter": "OAuthClientOptionalScopes",
+                "parentModel": "OAuthScope",
+                "parentField": "id",
+                "childModel": "OAuthClient",
+                "childField": "id",
+                "associationType": "junction",
+                "cascade": "delete"
+            }
+        },
+        {
+            "@id": "https://themost.io/schemas/tokenEndpointAuthMethod",
+            "name": "tokenEndpointAuthMethod",
+            "title": "tokenEndpointAuthMethod",
+            "description": "The client authentication method at the token endpoint (token_endpoint_auth_method): client_secret_basic, client_secret_post or none.",
+            "type": "Text",
+            "nullable": false,
+            "size": 64,
+            "value": {
+                "$value": "client_secret_basic"
+            }
+        },
+        {
+            "@id": "https://themost.io/schemas/requireConsent",
+            "name": "requireConsent",
+            "title": "requireConsent",
+            "description": "Indicates whether the end-user must give consent before the client gets an authorization code.",
+            "type": "Boolean",
+            "nullable": false,
+            "value": {
+                "$value": true
+            }
+        },
+        {
+            "@id": "https://themost.io/schemas/enabled",
+            "name": "enabled",
+            "title": "enabled",
+            "description": "Indicates whether the client is enabled.",
+            "type": "Boolean",
+            "nullable": false,
+            "value": {
+                "$value": true
+            }
+        }
+    ],
+    "constraints": [
+        {
+            "type": "unique",
+            "fields": [
+                "clientId"
+            ]
+        }
+    ],
+    "eventListeners": [
+        {
+            "type": "./listeners/ValidateOAuthClient"
+        }
+    ],
+    "privileges": [
+        {
+            "mask": 15,
+            "type": "global"
+        },
+        {
+            "mask": 15,
+            "type": "global",
+            "account": "Administrators"
+        }
+    ],
+    "seed": [
+        {
+            "clientId": "test-confidential-client",
+            "name": "Test confidential client",
+            "description": "A confidential web application client (development only).",
+            "clientSecret": "{scrypt}16384$8$1$HttVbrtqXJvS4_JD3wbDtw$PTPkQBbKJ2hvYhe5gUFEWaBW_jVJ1upA_sBzotgWteA",
+            "redirectUris": [
+                "http://localhost:8080/callback"
+            ],
+            "grantTypes": [
+                "authorization_code",
+                "refresh_token"
+            ],
+            "responseTypes": [
+                "code"
+            ],
+            "defaultScopes": [
+                {
+                    "name": "openid"
+                },
+                {
+                    "name": "profile"
+                },
+                {
+                    "name": "email"
+                }
+            ],
+            "tokenEndpointAuthMethod": "client_secret_basic",
+            "requireConsent": true
+        },
+        {
+            "clientId": "test-public-client",
+            "name": "Test public client",
+            "description": "A public (native or single-page) client which must use PKCE with S256 (development only).",
+            "redirectUris": [
+                "http://localhost:8081/callback",
+                "http://127.0.0.1:8081/callback"
+            ],
+            "grantTypes": [
+                "authorization_code",
+                "refresh_token"
+            ],
+            "responseTypes": [
+                "code"
+            ],
+            "defaultScopes": [
+                {
+                    "name": "openid"
+                },
+                {
+                    "name": "profile"
+                }
+            ],
+            "optionalScopes": [
+                {
+                    "name": "email"
+                }
+            ],
+            "tokenEndpointAuthMethod": "none",
+            "requireConsent": true
+        },
+        {
+            "clientId": "test-service-client",
+            "name": "Test service client",
+            "description": "A confidential client which calls APIs on its own behalf with the client_credentials grant (development only).",
+            "clientSecret": "{scrypt}16384$8$1$fWJW54Bx5JbNlVUO1Za6eg$mjVbc8f-JQbzNdvpAd2ETfq53hms_HT8XHyTr7GyxAc",
+            "grantTypes": [
+                "client_credentials"
+            ],
+            "responseTypes": [],
+            "defaultScopes": [
+                {
+                    "name": "api:read"
+                }
+            ],
+            "optionalScopes": [
+                {
+                    "name": "api:write"
+                }
+            ],
+            "tokenEndpointAuthMethod": "client_secret_basic",
+            "requireConsent": false
+        }
+    ]
+}

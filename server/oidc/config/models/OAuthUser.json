@@ -1,0 +1,123 @@
+{
+    "$schema": "https://themost-framework.github.io/themost/models/2018/2/schema.json",
+    "@id": "https://themost.io/schemas/OAuthUser",
+    "name": "OAuthUser",
+    "title": "OAuthUsers",
+    "description": "An end-user of the OpenID provider. Extends User with the subject identifier and the OpenID Connect standard claims released through the userinfo endpoint.",
+    "inherits": "User",
+    "hidden": false,
+    "sealed": false,
+    "abstract": false,
+    "version": "1.0",
+    "fields": [
+        {
+            "@id": "https://openid.net/specs/openid-connect-core-1_0.html#sub",
+            "name": "subject",
+            "title": "Subject",
+            "description": "The OpenID Connect subject identifier (sub claim). A locally unique, never reassigned identifier of the end-user.",
+            "type": "Guid",
+            "nullable": false,
+            "readonly": true,
+            "editable": false,
+            "indexed": true,
+            "value": {
+                "$uuid": 1
+            }
+        },
+        {
+            "@id": "http://schema.org/givenName",
+            "name": "givenName",
+            "title": "Given name",
+            "description": "Given name(s) or first name(s) of the end-user (given_name claim).",
+            "type": "Text",
+            "size": 128
+        },
+        {
+            "@id": "http://schema.org/familyName",
+            "name": "familyName",
+            "title": "Family name",
+            "description": "Surname(s) or last name(s) of the end-user (family_name claim).",
+            "type": "Text",
+            "size": 128
+        },
+        {
+            "@id": "http://schema.org/additionalName",
+            "name": "middleName",
+            "title": "Middle name",
+            "description": "Middle name(s) of the end-user (middle_name claim).",
+            "type": "Text",
+            "size": 128
+        },
+        {
+            "@id": "http://schema.org/email",
+            "name": "email",
+            "title": "Email",
+            "description": "The preferred e-mail address of the end-user (email claim).",
+            "type": "Email",
+            "size": 255,
+            "indexed": true
+        },
+        {
+            "@id": "https://openid.net/specs/openid-connect-core-1_0.html#email_verified",
+            "name": "emailVerified",
+            "title": "Email verified",
+            "description": "True if the e-mail address of the end-user has been verified (email_verified claim).",
+            "type": "Boolean",
+            "nullable": false,
+            "value": {
+                "$value": false
+            }
+        },
+        {
+            "@id": "https://openid.net/specs/openid-connect-core-1_0.html#locale",
+            "name": "locale",
+            "title": "Locale",
+            "description": "The locale of the end-user as a BCP47 language tag e.g. en-US (locale claim).",
+            "type": "Text",
+            "size": 32
+        }
+    ],
+    "constraints": [
+        {
+            "type": "unique",
+            "fields": [
+                "subject"
+            ]
+        }
+    ],
+    "privileges": [
+        {
+            "mask": 15,
+            "type": "global"
+        },
+        {
+            "mask": 15,
+            "type": "global",
+            "account": "Administrators"
+        },
+        {
+            "mask": 1,
+            "type": "self",
+            "filter": "id eq me()"
+        }
+    ],
+    "seed": [
+        {
+            "name": "alice",
+            "description": "Test user (development only)",
+            "givenName": "Alice",
+            "familyName": "Example",
+            "email": "alice@example.com",
+            "emailVerified": true,
+            "locale": "en-US",
+            "groups": [
+                {
+                    "name": "Users"
+                }
+            ],
+            "userCredentials": {
+                "userPassword": "{scrypt}16384$8$1$y7p9ilx4oBLIVhO_iZfIbw$9FBVkmAHjkvMWgJ3Y9wA0RFJqzTjFfTUXYwUsm8V4rU"
+            }
+        }
+    ]
+}
