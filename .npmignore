@@ -1,0 +1,26 @@
+# test
+test
+jest.config.js
+
+# eslint
+.eslintrc
+.eslintignore
+
+# nvmrc
+.nvmrc
+
+# babel
+babel.config.js
+
+# app
+db/*.db
+.tmp/
+keys/
+.idea/
+.vscode/
+nodemon.json
+jsconfig.json
+tsconfig.json
+
+
+
