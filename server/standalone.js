@@ -1,8 +1,7 @@
-import debug from 'debug';
+import { TraceUtils } from '@themost/common';
 import { getApplication } from './app';
 import { serveApplication } from './serve';
 import minimist from 'minimist';
-const log = debug('themost-framework:*');
 (async function() {
     try {
         const args = minimist(process.argv.slice(2), {
@@ -19,7 +18,7 @@ const log = debug('themost-framework:*');
         await serveApplication(app, args.port, args.host);
     }
     catch(err) {
-        log(err);
+        TraceUtils.error(err);
         process.exit(1);
     }
 })();

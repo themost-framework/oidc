@@ -2,7 +2,8 @@
   "name": "@themost/oidc",
   "version": "0.1.0",
   "description": "A simple OpenID Connect provider (OAuth 2.0 authorization server) built with @themost framework",
-  "main": "dist/server/standalone.js",
+  "main": "dist/server/index.js",
+  "types": "dist/server/index.d.ts",
   "private": true,
   "scripts": {
     "start": "node dist/server/standalone.js",
@@ -11,6 +12,9 @@
     "dev": "nodemon dist/server/standalone.js",
     "generate-signing-key": "node --require @babel/register server/scripts/generate-signing-key.js",
     "test": "jest"
+  },
+  "bin": {
+    "oidc": "./dist/server/standalone.js"
   },
   "engines": {
     "node": ">=22.0.0"

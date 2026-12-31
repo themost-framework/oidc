@@ -48,6 +48,10 @@ function getApplication() {
 // validate OpenID provider settings at startup
   const oidcSettings = getOidcSettings(dataApplication);
 
+  Object.assign(app, {
+    getDataApplication: () => dataApplication,
+  });
+
 // signed cookies (end-user session and anti-CSRF token) use the application key
   app.use(cookieParser(dataApplication.getConfiguration().getSourceAt('settings/crypto/key')));
 

@@ -31,6 +31,18 @@ On first start the provider:
 - creates the SQLite database `db/local.db` with the schemas and seed data below
 - generates an RSA (RS256) signing key at `keys/signing-key.json` (mode 0600, git-ignored)
 
+### Running with `npx @themost/oidc`
+
+The package also ships a `bin` entry, so it can be run without cloning the repository:
+
+    npx @themost/oidc                      # http://localhost:3000
+    npx @themost/oidc --port 8080 --host 0.0.0.0
+
+`--port`/`-p` and `--host`/`-h` default to `3000` and `localhost`. Run it from an empty directory you can write to: on first start it creates `db/local.db` and `keys/signing-key.json` **relative to the current working directory**, the same way `npm start` does. To keep using the same database and keys on later runs, run `npx @themost/oidc` again from that same directory, or point it elsewhere with `SQLITE_DATABASE` and `OIDC_KEY_PATH` (see [Configuration](#configuration)):
+
+    mkdir my-oidc-provider && cd my-oidc-provider
+    OIDC_ISSUER=https://auth.example.com/auth npx @themost/oidc --port 8080
+
 Run the tests (each run uses its own database and key under the git-ignored `.tmp/` directory, not `db/local.db`):
 
     npm test

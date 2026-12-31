@@ -59,6 +59,8 @@ export function getServerAddress(server) {
     Args.notNull(server, 'server');
     // noinspection JSUnresolvedFunction
     const addressInfo = server.address();
+    const host = addressInfo.address === '::' ? 'localhost' : addressInfo.address;
+    const port = addressInfo.port;
     // noinspection HttpUrlsUsage
-    return `http://${addressInfo.address}:${addressInfo.port}/`;
+    return `http://${host}:${port}/`;
 }
