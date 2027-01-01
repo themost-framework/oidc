@@ -50,7 +50,7 @@
             "invariantName": "sqlite",
             "default": true,
             "options": {
-                "database": "db/local.db"
+                "database": "db/oidc.db"
             }
         }
     ],
